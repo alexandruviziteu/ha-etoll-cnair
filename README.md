@@ -119,6 +119,10 @@ Verifică ID-urile reale în *Setări → Dispozitive și servicii → CNAIR eTo
 
 Cod sub licență [MIT](LICENSE). Contribuțiile și raportările de probleme sunt binevenite.
 
+## Susține proiectul
+
+Integrarea este și rămâne gratuită (MIT). Dacă îți e utilă și vrei să sprijini dezvoltarea altor integrări, poți face o donație **opțională** prin [Revolut](https://revolut.me/alexang9m9). Nu e necesară pentru folosirea integrării.
+
 ---
 
 ## English
