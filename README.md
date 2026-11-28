@@ -30,7 +30,14 @@ Data de expirare vine din eligibilitatea vehiculului, deci apare corect și pent
 
 Necesită Home Assistant **2026.3** sau mai nou.
 
-**HACS (repository personalizat)**
+**Home Assistant 2026.11 sau mai nou (Marketplace)**
+
+Din 2026.11, HACS este integrat în Home Assistant sub numele *Marketplace*. Nu mai instala HACS separat.
+1. *Setări → Marketplace* → **Add from link** (dreapta sus).
+2. Introdu `https://github.com/alexandruviziteu/ha-etoll-cnair`. Pentru repository-uri personalizate Marketplace cere conectarea unui cont GitHub; urmează pașii afișați.
+3. Descarcă „CNAIR eToll 2026” și repornește Home Assistant.
+
+**Home Assistant 2026.3 – 2026.10 (HACS)**
 1. HACS → ⋮ → *Custom repositories* → adaugă `https://github.com/alexandruviziteu/ha-etoll-cnair`, categoria *Integration*.
 2. Instalează „CNAIR eToll 2026” și repornește Home Assistant.
 
@@ -48,7 +55,7 @@ Necesită Home Assistant **2026.3** sau mai nou.
 ## Dezinstalare
 
 1. *Setări → Dispozitive și servicii → CNAIR eToll 2026* → ⋮ → **Șterge**. Se elimină intrarea de configurare (inclusiv parola salvată în ea), dispozitivele și entitățile.
-2. Dacă ai instalat prin HACS: HACS → CNAIR eToll 2026 → ⋮ → *Remove*. Instalat manual: șterge folderul `config/custom_components/etoll_cnair`.
+2. Dacă ai instalat prin Marketplace sau HACS: deschide integrarea în *Marketplace* (respectiv în HACS) → ⋮ → *Remove*. Instalat manual: șterge folderul `config/custom_components/etoll_cnair`.
 3. Repornește Home Assistant. Integrarea nu creează fișiere sau date în afara configurației HA, deci nu rămâne nimic de curățat în contul eToll.
 
 ## Dispozitive și servicii suportate
@@ -116,4 +123,4 @@ Cod sub licență [MIT](LICENSE). Contribuțiile și raportările de probleme su
 
 ## English
 
-Unofficial Home Assistant integration for the Romanian **eToll / TollRo** portal (`etoll.ro`, CNAIR). It reads your account (email + password login) and exposes, per vehicle, the vignette (*rovinietă*) expiry date, days left, plate number, VIN, registration certificate, category, emission class and yearly spending, plus unread notifications and invoices for the account. Read-only; uses the same undocumented API as the portal, so it may break without notice. Accounts that only use Google/ROeID/eIDAS sign-in (no password) are not supported. Install via HACS (custom repository) or by copying `custom_components/etoll_cnair`. Not affiliated with CNAIR. MIT licensed.
+Unofficial Home Assistant integration for the Romanian **eToll / TollRo** portal (`etoll.ro`, CNAIR). It reads your account (email + password login) and exposes, per vehicle, the vignette (*rovinietă*) expiry date, days left, plate number, VIN, registration certificate, category, emission class and yearly spending, plus unread notifications and invoices for the account. Read-only; uses the same undocumented API as the portal, so it may break without notice. Accounts that only use Google/ROeID/eIDAS sign-in (no password) are not supported. Install via the built-in Marketplace (Home Assistant 2026.11+: Settings → Marketplace → Add from link), via HACS (custom repository) on older versions, or by copying `custom_components/etoll_cnair`. Not affiliated with CNAIR. MIT licensed.
