@@ -9,6 +9,7 @@ import pytest
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
+from homeassistant.helpers import selector
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.etoll_cnair.api import (
@@ -151,3 +152,33 @@ async def test_options_flow_rejects_out_of_range(
         await hass.config_entries.options.async_configure(
             result["flow_id"], {"scan_interval": value}
         )
+
+
+def _password_field(result: dict) -> object:
+    """Selectorul câmpului `password` din schema formularului."""
+    for key, value in result["data_schema"].schema.items():
+        if key == "password":
+            return value
+    raise AssertionError("câmpul password lipsește din formular")
+
+
+def _assert_masked(field: object) -> None:
+    assert isinstance(field, selector.TextSelector)
+    assert field.config["type"] == selector.TextSelectorType.PASSWORD
+
+
+async def test_user_form_masks_password(hass: HomeAssistant) -> None:
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["step_id"] == "user"
+    _assert_masked(_password_field(result))
+
+
+async def test_reauth_form_masks_password(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reauth_flow(hass)
+    assert result["step_id"] == "reauth_confirm"
+    _assert_masked(_password_field(result))
