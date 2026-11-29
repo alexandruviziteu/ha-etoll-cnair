@@ -2,6 +2,11 @@
 
 Format bazat pe [Keep a Changelog](https://keepachangelog.com/). Versiunile urmează `manifest.json`.
 
+## [0.2.1] - 2026-11-29
+
+### Securitate
+- Parola eToll este acum mascată când este introdusă, atât la configurarea inițială, cât și la reautentificare (câmp de tip parolă în loc de text simplu). Semnalat în review-ul HACS.
+
 ## [0.2.0] - 2026-11-27
 
 ### Cerințe
