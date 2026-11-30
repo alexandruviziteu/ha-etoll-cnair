@@ -21,8 +21,8 @@ class EtollVehicleEntity(CoordinatorEntity[EtollCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{entry_id}_{plate}")},
             name=f"Rovinietă {plate}",
-            manufacturer="CNAIR",
-            model="Rovinietă (eToll)",
+            manufacturer="Alexandru Viziteu",
+            model="CNAIR eToll 2026",
         )
 
     @property
