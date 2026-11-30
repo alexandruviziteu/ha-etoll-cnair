@@ -2,6 +2,11 @@
 
 Format bazat pe [Keep a Changelog](https://keepachangelog.com/). Versiunile urmează `manifest.json`.
 
+## [0.2.2] - 2026-11-30
+
+### Modificat
+- Cardul „Device info” arată acum „CNAIR eToll 2026 by Alexandru Viziteu” (model „CNAIR eToll 2026”, producător „Alexandru Viziteu”); înainte arăta „Rovinietă (eToll) by CNAIR”. Dispozitivul contului are și el producătorul „Alexandru Viziteu”. Dispozitivele existente se actualizează la reload; numele, identificatorii și entity ID-urile rămân neschimbate. Proiectul rămâne neoficial, fără legătură cu CNAIR.
+
 ## [0.2.1] - 2026-11-29
 
 ### Securitate
